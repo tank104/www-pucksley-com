@@ -1,4 +1,4 @@
-"""Draw the printed pieces the sets use into blender/cache/cut: bench labels, plugin cards, a cutting mat
+"""Draw the printed pieces the sets use into out/cut (where.py): bench labels, plugin cards, a cutting mat
 and a phone's screen. Plain Python with Pillow (Blender's own Python has no Pillow, so this runs first).
 
   python film/blender/pieces.py
@@ -8,8 +8,10 @@ import os
 
 from PIL import Image, ImageDraw, ImageFont
 
+import where
+
 HERE = os.path.dirname(os.path.abspath(__file__))
-CUT = os.path.join(HERE, 'cache', 'cut')
+CUT = where.out('cut')
 FONTS = os.path.join(HERE, '..', 'fonts')
 os.makedirs(CUT, exist_ok=True)
 

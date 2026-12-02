@@ -1,7 +1,7 @@
 """Lay the talking face's frames (face_capture.py: 25 a second, a folder a line) onto the film's own frames:
 one picture a film frame, numbered as film.py numbers them, so the puck's glass can show it as a sequence.
 
-  python face_frames.py --fps 24      → cache/face-seq-24/f0001.jpg and on
+  python face_frames.py --fps 24      → out/face-seq-24/f0001.jpg and on (where.py)
 
 Each is cut to the puck's round glass, as the hub cuts them for the real puck. Between lines the picture is
 the face at rest; the film does not show it then.
@@ -13,11 +13,12 @@ from PIL import Image, ImageDraw
 
 import clock
 import film_voice
+import where
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 arg = lambda name, default: sys.argv[sys.argv.index('--' + name) + 1] if '--' + name in sys.argv else default
 FPS = int(arg('fps', 24))
-SRC, OUT = os.path.join(HERE, 'cache', 'face'), os.path.join(HERE, 'cache', f'face-seq-{FPS}')
+SRC, OUT = where.asset('face'), where.out(f'face-seq-{FPS}')
 os.makedirs(OUT, exist_ok=True)
 mask = Image.new('L', (466, 466), 0)
 ImageDraw.Draw(mask).ellipse((1, 1, 465, 465), fill=255)

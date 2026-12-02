@@ -20,7 +20,8 @@ And the pictures taken from the film and the puck:
 - `public/images/faces/<name>.webp`: the puck's faces as round pictures, from the simulator's own pictures in
   `film/screens/`, and `puck.webp`, the puck itself cut from the film.
 
-All of them are made from the finished 1080p render, `film/renders/pucksley-1080p-1.mp4`, by:
+All of them are made from the finished 1080p render, `pucksley-1080p-1.mp4` in the film's working folder
+(`~/renders/pucksley/film1/out/renders`, outside the repository: see `film/README.md`), by:
 
 ```
 python film/web.py              # whatever is missing
@@ -34,7 +35,7 @@ The film's length, chapters and every line it says are set once in `src/lib/film
 ## The captions
 
 The captions are not typed: `film/web.py captions` works out where each line really is in the mix, the same way
-`film/blender/film_voice.py` places them, from the lines it has already spoken (`film/blender/cache/voice`). Nothing is
+`film/blender/film_voice.py` places them, from the lines it has already spoken (`assets/voice` in the film's working folder). Nothing is
 sent to a voice service. It prints each line's start and end. The few sounds a deaf viewer would otherwise miss
 (birds, the jazz starting, the turn, the chime, the crickets, the end) are `SOUNDS` in `film/web.py`.
 
@@ -51,8 +52,8 @@ sent to a voice service. It prints each line's start and end. The few sounds a d
 
 ## Replacing the film
 
-Render it again (`film/blender/film_hd.sh`; see `film/README.md`), keep the name `film/renders/pucksley-1080p-1.mp4`
-or change `FILMS` in `film/web.py`, then run `python film/web.py --redo` and update `seconds`, `uploaded`, `chapters`
+Render it again (`film/blender/film_hd.sh`; see `film/README.md`), keep the name `out/renders/pucksley-1080p-1.mp4`
+in the film's working folder or change `FILMS` in `film/web.py`, then run `python film/web.py --redo` and update `seconds`, `uploaded`, `chapters`
 and `transcript` in `src/lib/films.ts`, and the moments' `at` in `src/content/moments/`. The beats' times are in
 `film/blender/clock.py`. If a moment's picture changed, check its time in `STILLS` in `film/web.py`.
 

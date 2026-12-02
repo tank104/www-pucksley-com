@@ -4,7 +4,7 @@
   python azure_tts.py say en-US-AnaNeural "Wake gently." out.wav
 
 The key is never in this repo. It is read when needed from the file named by the environment variable
-FILM_KEYS, or D:/tmp/Keys.txt, from the line that starts "azure": the key, then the region. Each line
+FILM_KEYS, or ~/renders/Keys.txt (where.py), from the line that starts "azure": the key, then the region. Each line
 spoken is sent to Microsoft.
 """
 import json
@@ -14,9 +14,11 @@ import urllib.error
 import urllib.request
 from xml.sax.saxutils import escape
 
+import where
+
 
 def creds():
-    path = os.environ.get('FILM_KEYS', 'D:/tmp/Keys.txt')
+    path = os.environ.get('FILM_KEYS', where.KEYS)
     for line in open(path, encoding='utf-8'):
         name, _, value = line.partition(':')
         if name.strip().lower().startswith('azure'):

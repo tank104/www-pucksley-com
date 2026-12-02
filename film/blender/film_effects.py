@@ -1,9 +1,9 @@
 """The film's sound effects: real recordings from Epidemic Sound's library, each put on the thing in the
 picture that makes it, and two longer ones under the day: birds at first light, crickets at night.
 
-  python film_effects.py          → cache/film-effects.wav   (film_voice.py mixes it in with the music and voices)
+  python film_effects.py          → out/film-effects.wav   (film_voice.py mixes it in with the music and voices)
 
-Each is downloaded once, through the user's subscription (epidemic.py), into cache/sfx, which is not in git.
+Each is downloaded once, through the user's subscription (epidemic.py), into assets/sfx (where.py).
 Times are film seconds, counted from clock.py's. Levels are set low and by eye: nobody has heard this mix
 but the user.
 """
@@ -16,9 +16,10 @@ import numpy as np
 
 import clock
 import epidemic
+import where
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SFX = os.path.join(HERE, 'cache', 'sfx')
+SFX = where.asset('sfx')
 SR, END, B = 44100, clock.END + clock.CARD, clock.BEAT
 
 # what each sound is in Epidemic Sound's library
@@ -99,7 +100,7 @@ if __name__ == '__main__':
         k = int(t * SR)
         track[k:k + len(a)] += a[:max(0, len(track) - k)]
     pcm = (np.clip(track, -1, 1) * 32767).astype(np.int16)
-    out = os.path.join(HERE, 'cache', 'film-effects.wav')
+    out = where.out('film-effects.wav')
     with wave.open(out, 'wb') as w:
         w.setnchannels(2)
         w.setsampwidth(2)

@@ -2,12 +2,12 @@
 where it starts, sounding like one small speaker; turning the puck makes it louder and fuller; grouping a
 second room fills it out; "Everything off" stops it. So the score is what the house is playing.
 
-  python film_music.py            → cache/film-music.wav   (film_voice.py mixes the voices over it)
+  python film_music.py            → out/film-music.wav   (film_voice.py mixes the voices over it)
   python film_music.py --track ID  another Epidemic Sound recording (search with epidemic.py)
 
 The track is "Simply Joyful" by William Claeson (Epidemic Sound: contemporary jazz, happy, laid back, no
 vocals). Chosen from its tags, not by ear: nobody has heard this mix but the user. It is downloaded once,
-through the user's subscription (epidemic.py), into cache/music, which is not in git.
+through the user's subscription (epidemic.py), into assets/music (where.py).
 
 Times are film seconds, from clock.py.
 """
@@ -21,9 +21,10 @@ import numpy as np
 
 import clock
 import epidemic
+import where
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MUSIC = os.path.join(HERE, 'cache', 'music')
+MUSIC = where.asset('music')
 arg = lambda name, default: sys.argv[sys.argv.index('--' + name) + 1] if '--' + name in sys.argv else default
 TRACK = arg('track', 'b37ffe50-74da-404b-a356-57f6ff8aa4df')             # Simply Joyful, William Claeson
 OUT = arg('out', 'film-music.wav')
@@ -65,9 +66,9 @@ if __name__ == '__main__':
     level = (0.42 + 0.3 * wide + 0.18 * ease(*FULLER)) * np.clip((t - START) / 0.25, 0, 1) * (1 - ease(*STOP))
     mix = (lay(small) * (1 - wide)[:, None] + lay(full) * wide[:, None]) * level[:, None]
     mix = mix / (np.max(np.abs(mix)) or 1) * 0.9
-    with wave.open(os.path.join(HERE, 'cache', OUT), 'wb') as w:
+    with wave.open(where.out(OUT), 'wb') as w:
         w.setnchannels(2)
         w.setsampwidth(2)
         w.setframerate(SR)
         w.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes())
-    print(f'wrote cache/{OUT}: music from {START:.1f} s to {STOP[1]:.1f} s')
+    print(f'wrote {where.out(OUT)}: music from {START:.1f} s to {STOP[1]:.1f} s')
