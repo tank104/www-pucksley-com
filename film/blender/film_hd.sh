@@ -7,7 +7,8 @@
 #   DRY=1 bash film/blender/film_hd.sh     # only say how many frames are there
 #
 # It can be stopped and started again: every frame is its own file in out/film-hd (where.py), and only missing ones
-# are rendered. If Blender stops by itself it is started again, up to six times. The PC is kept awake while frames are written.
+# are rendered. If Blender stops by itself it is started again, up to six times. The PC is kept awake, and its screen
+# unlocked, while frames are written (keep_awake.py).
 # Before it: face_capture.py and face_frames.py --fps 24 (the talking face), and the sound (film_all.sh).
 set -uo pipefail
 cd "$(dirname "$0")"
@@ -18,7 +19,8 @@ WANT=$(python -c "import clock; print(int(round(clock.END * 24)) + 1)")
 count() { ls "$W/film-hd" 2>/dev/null | grep -c '\.png$' || true; }
 if [ -n "${DRY:-}" ]; then echo "film-hd: $(count) of $WANT frames"; exit 0; fi
 mkdir -p "$W/film-hd"
-python keep_awake.py "$W/film-hd" > /dev/null 2>&1 &
+python keep_awake.py "$W/film-hd" > /dev/null &         # no sleep, no lock screen (keep_awake.py); its warnings show
+AWAKE=$!; trap 'kill "$AWAKE" 2>/dev/null' EXIT          # and let go when this ends, however it ends
 [ -d "$W/face-seq-24" ] || python face_frames.py --fps 24
 side() {      # one Blender, started again if it stops before every frame is there
   for try in 1 2 3 4 5 6; do
