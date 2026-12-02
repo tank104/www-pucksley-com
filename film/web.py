@@ -14,10 +14,11 @@ What it writes, all under the site's public/ folder:
   images/faces/<name>.webp            the puck's faces, as round pictures with clear corners
   og-image.jpg, favicon.svg, apple-touch-icon.png
 
-The film is renders/pucksley-1080p-1.mp4 (blender/film_hd.sh). The faces are the simulator's pictures in
+The film is out/renders/pucksley-1080p-1.mp4 in the film's working folder (blender/where.py; made by
+blender/film_hd.sh). The faces are the simulator's pictures in
 screens/ (drawn by NimbleHive/Pucksley's firmware/tools/sim). The captions' times are the voices' real
 places in the mix, worked out the way blender/film_voice.py places them, from the lines it has already
-spoken (blender/cache/voice): nothing is sent to a voice service.
+spoken (assets/voice): nothing is sent to a voice service.
 """
 import hashlib
 import os
@@ -29,12 +30,14 @@ from PIL import Image, ImageDraw
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)
 PUBLIC = os.path.join(SITE, 'public')
+sys.path.insert(0, os.path.join(HERE, 'blender'))
+import where                                                  # noqa: E402  the film's working folder, outside the repository
 REDO = '--redo' in sys.argv
 ONLY = [a for a in sys.argv[1:] if not a.startswith('--')]
 
 # slug: (the finished film, video kbit/s, the poster's second)
 FILMS = {
-    'a-day': (os.path.join(HERE, 'renders', 'pucksley-1080p-1.mp4'), 4600, 52.6),
+    'a-day': (os.path.join(where.RENDERS, 'pucksley-1080p-1.mp4'), 4600, 52.6),
 }
 FILM = FILMS['a-day'][0]
 
@@ -101,7 +104,7 @@ def run(cmd, cwd=None):
 
 def frame(at, width=1920):
     """The film's picture at this second."""
-    tmp = os.path.join(HERE, 'renders', f'.web-frame-{at}.png')
+    tmp = where.out(f'.web-frame-{at}.png')
     run(['ffmpeg', '-v', 'error', '-y', '-ss', str(at), '-i', FILM, '-frames:v', '1', tmp])
     im = Image.open(tmp).convert('RGB')
     im.load()
@@ -113,7 +116,7 @@ def videos():
     for slug, (src, kbit, _) in FILMS.items():
         dst = os.path.join(PUBLIC, 'videos', f'pucksley-{slug}.mp4')
         if want(dst):
-            log = os.path.join(HERE, 'renders', f'.web-{slug}')
+            log = where.out(f'.web-{slug}')
             rate = ['-c:v', 'libx264', '-preset', 'slow', '-tune', 'film', '-b:v', f'{kbit}k', '-maxrate', f'{kbit * 14 // 10}k',
                     '-bufsize', f'{kbit * 2}k', '-pix_fmt', 'yuv420p', '-passlogfile', log]
             run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-an', *rate, '-pass', '1', '-f', 'null', '-'])

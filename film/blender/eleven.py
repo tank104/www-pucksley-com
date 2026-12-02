@@ -4,7 +4,7 @@
   python eleven.py account           the plan, and how many characters are left this month
 
 The API key is never in this repo. It is read when needed from the file named by the environment variable
-FILM_KEYS, or D:/tmp/Keys.txt, from the line that starts "eleven labs:". Each line spoken is sent to
+FILM_KEYS, or ~/renders/Keys.txt (where.py), from the line that starts "eleven labs:". Each line spoken is sent to
 ElevenLabs.
 """
 import json
@@ -13,11 +13,13 @@ import sys
 import urllib.error
 import urllib.request
 
+import where
+
 API = 'https://api.elevenlabs.io/v1'
 
 
 def key():
-    path = os.environ.get('FILM_KEYS', 'D:/tmp/Keys.txt')
+    path = os.environ.get('FILM_KEYS', where.KEYS)
     for line in open(path, encoding='utf-8'):
         name, _, value = line.partition(':')
         if name.strip().lower().replace(' ', '') == 'elevenlabs':

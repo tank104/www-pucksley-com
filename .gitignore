@@ -32,13 +32,12 @@ Thumbs.db
 # Claude Code session-local state (not project content)
 .claude/
 
-# The film's working files: every rendered frame, the downloaded sound and textures, and the full-size
-# films (about six gigabytes). The scripts that make them are kept; the web copy is in public/videos/.
+# The film's working files (every frame, the sound, the textures, the full-size films: about six gigabytes)
+# live outside the repository, in ~/renders/pucksley/film1 (film/blender/where.py). These keep any that
+# land here by mistake out of git.
 film/blender/cache/
 film/renders/
 __pycache__/
-
-# A still of the talking face: a photograph of a real person, from Openspline's set of faces.
 film/screens/30_talking_face.png
 
 # The puck firmware for /flash/, fetched from the latest Pucksley release at build time

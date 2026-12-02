@@ -1,7 +1,7 @@
 """Five ideas for the Pucksley film, each as three frames: an establishing shot, a beat by day and a beat
 by night. One set an idea, built from puckkit.py.
 
-  blender -b -P ideas.py -- --idea house --shot day --out cache/idea-house-day.png
+  blender -b -P ideas.py -- --idea house --shot day --out idea-house-day.png      (into out/, where.py)
   ideas:  house    One puck, the whole house: a white card model of a house that answers in light
           bench    A day on the bench: the real kitchen, from breakfast to bedtime, told by the light
           remotes  The last remote: a domino run of every grey controller in the house, ending at the puck
@@ -22,10 +22,11 @@ from mathutils import Matrix, Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import puckkit as K
+import where
 
 IDEA = K.arg('idea', 'house')
 SHOT = K.arg('shot', 'wide')
-OUT = K.arg('out', os.path.join(K.HERE, 'cache', f'idea-{IDEA}-{SHOT}.png'))
+OUT = where.out(K.arg('out', f'idea-{IDEA}-{SHOT}.png'))
 cut = lambda name: os.path.join(K.CUT, name + '.png')
 
 

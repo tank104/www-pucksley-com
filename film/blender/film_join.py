@@ -1,12 +1,13 @@
 """Make the film from its frames: give every frame the film finish, fade the last of the shot into the
 closing card, and put the sound on.
 
-  python film_join.py                                   → ../renders/pucksley-low-cut-1.mp4
-  python film_join.py --src film-hd --fps 24 --crf 15 --out ../renders/pucksley-1080p-1.mp4
+  python film_join.py                                   → out/renders/pucksley-low-cut-1.mp4
+  python film_join.py --src film-hd --fps 24 --crf 15 --out pucksley-1080p-1.mp4
   options: --no-sound
 
-Frames come from cache/<src>/f0001.png and on (film.py); finished ones go to cache/<src>-fin. The sound is
-cache/film-mix.wav (film_voice.py). Every time is clock.py's.
+Frames come from out/<src>/f0001.png and on (film.py); finished ones go to out/<src>-fin. The sound is
+out/film-mix.wav (film_voice.py). A bare --out name goes in out/renders. All of these are in the film's
+working folder (where.py). Every time is clock.py's.
 """
 import os
 import subprocess
@@ -16,6 +17,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 import clock
+import where
 from finish import finish
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -23,8 +25,8 @@ FONTS = os.path.join(HERE, '..', 'fonts')
 arg = lambda name, default: sys.argv[sys.argv.index('--' + name) + 1] if '--' + name in sys.argv else default
 SRC = arg('src', 'film')
 FPS = int(arg('fps', 12))
-OUT = os.path.abspath(os.path.join(HERE, arg('out', '../renders/pucksley-low-cut-1.mp4')))
-src, dst = os.path.join(HERE, 'cache', SRC), os.path.join(HERE, 'cache', SRC + '-fin')
+OUT = os.path.abspath(os.path.join(where.RENDERS, arg('out', 'pucksley-low-cut-1.mp4')))
+src, dst = where.out(SRC), where.out(SRC + '-fin')
 os.makedirs(dst, exist_ok=True)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 
@@ -57,7 +59,7 @@ for f in range(1, last + 1):
 for f in range(last + 1, last + int(round(clock.CARD * FPS)) + 1):
     end.save(os.path.join(dst, f'f{f:04d}.jpg'), quality=95)
 
-sound = os.path.join(HERE, 'cache', 'film-mix.wav')
+sound = where.out('film-mix.wav')
 cmd = ['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', os.path.join(dst, 'f%04d.jpg')]
 if '--no-sound' not in sys.argv and os.path.exists(sound):
     cmd += ['-i', sound, '-c:a', 'aac', '-b:a', '256k', '-shortest']

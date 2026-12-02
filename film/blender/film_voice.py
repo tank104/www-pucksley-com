@@ -1,7 +1,7 @@
 """The voices of the Pucksley film: speak each line, put it at its place, and mix it with the music
 (film_music.py), which fades down under each line and up again after it, and the effects (film_effects.py).
 
-  python film_voice.py                 → cache/voice/*.wav, cache/film-voice.wav, cache/film-mix.wav
+  python film_voice.py                 → assets/voice/*.wav, out/film-voice.wav, out/film-mix.wav (where.py)
                                          and a table of when each line was meant to start, and when it could
   python film_voice.py --no-effects    music and voices only
 
@@ -9,7 +9,7 @@ Two voices, both synthetic:
   Y  the person talking to the puck: ElevenLabs' stock voice "Brian" (eleven.py sends each line to ElevenLabs)
   P  the puck: Azure's "en-AU-AnnetteNeural", which is the voice the real puck speaks with by default
      (azure_tts.py sends each line to Microsoft)
-A line is only spoken once: it is kept in cache/voice under a name made from the voice and the words.
+A line is only spoken once: it is kept in assets/voice under a name made from the voice and the words.
 
 Times are film seconds, counted from clock.py's beats. A line never starts before the one before it has
 finished, so a line that is too long for its place pushes the next one late, and the table says by how much.
@@ -25,9 +25,10 @@ import numpy as np
 import azure_tts
 import clock
 import eleven
+import where
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, 'cache', 'voice')
+OUT = where.asset('voice')
 SR = 44100
 END = clock.END + clock.CARD
 B = clock.BEAT
@@ -57,7 +58,7 @@ LINES = [
 
 
 def speak(text, who):
-    """The line as a WAV in cache/voice, spoken the first time it is asked for."""
+    """The line as a WAV in assets/voice, spoken the first time it is asked for."""
     path = os.path.join(OUT, f'{who}-{hashlib.md5(((YOU if who == "Y" else PUCK) + "|" + text).encode()).hexdigest()[:10]}.wav')
     if os.path.exists(path):
         return path
@@ -86,15 +87,15 @@ def load(path):
 
 
 def track(name, n):
-    """A stereo track from cache, n samples long."""
-    with wave.open(os.path.join(HERE, 'cache', name), 'rb') as w:
+    """A stereo track from out/, n samples long."""
+    with wave.open(where.out(name), 'rb') as w:
         a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32).reshape(-1, 2) / 32768.0
     return np.pad(a, ((0, max(0, n - len(a))), (0, 0)))[:n]
 
 
 def save(name, a):
     a = a if a.ndim == 2 else np.stack([a, a], 1)
-    with wave.open(os.path.join(HERE, 'cache', name), 'wb') as w:
+    with wave.open(where.out(name), 'wb') as w:
         w.setnchannels(2)
         w.setsampwidth(2)
         w.setframerate(SR)
@@ -126,9 +127,9 @@ if __name__ == '__main__':
     for a, b in said:
         ramp = np.minimum(np.clip((seconds - (a - DOWN)) / DOWN, 0, 1), np.clip((b + HOLD + UP - seconds) / UP, 0, 1))
         level = np.maximum(level, ramp * ramp * (3 - 2 * ramp))
-    effects = '--no-effects' not in sys.argv and os.path.exists(os.path.join(HERE, 'cache', 'film-effects.wav'))
+    effects = '--no-effects' not in sys.argv and os.path.exists(where.out('film-effects.wav'))
     mix = track('film-music.wav', len(voice)) * (0.8 - 0.5 * level)[:, None] + voice[:, None] + (track('film-effects.wav', len(voice)) * 0.5 if effects else 0)
     mix = np.tanh(mix * 1.1) * 0.9
     save('film-voice.wav', voice)
     save('film-mix.wav', mix)
-    print('wrote cache/film-voice.wav and cache/film-mix.wav (music, voices' + (', effects)' if effects else ')'))
+    print(f'wrote {where.out("film-voice.wav")} and film-mix.wav (music, voices' + (', effects)' if effects else ')'))

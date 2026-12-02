@@ -8,7 +8,8 @@ answers in light. Every time is clock.py's.
            --reverse (last frame first, so a second Blender can meet the first in the middle)
            and puckkit.py's own: --scale --samples --device
 
-Frames go to cache/<folder>/f0001.png and on; film_join.py finishes them and makes the film.
+Frames go to out/<folder>/f0001.png and on, in the film's working folder (where.py); film_join.py finishes
+them and makes the film.
 """
 import math
 import os
@@ -22,6 +23,7 @@ sys.path.insert(0, HERE)
 import puckkit as K
 import clock
 import ideas
+import where
 
 FPS = int(K.arg('fps', 12))
 B = clock.BEAT
@@ -117,7 +119,7 @@ for name in sorted({s for _, s in SCREENS}):                # one glass a screen
     g.parent = puck
     glass[name] = g
     steps(g, 'location', [(t, 0.0 if s == name else -0.5) for t, s in SCREENS], index=2)
-talking = os.path.join(HERE, 'cache', f'face-seq-{FPS}')     # the face moving with the words (face_frames.py), if it has been made
+talking = where.out(f'face-seq-{FPS}')     # the face moving with the words (face_frames.py), if it has been made
 if os.path.isdir(talking):
     node = next(n for n in glass[FACE].data.materials[0].node_tree.nodes if n.type == 'TEX_IMAGE')
     node.image = bpy.data.images.load(os.path.join(talking, 'f0001.jpg'))
@@ -173,7 +175,7 @@ def afternoon_sun(t):
     return -40 - 14 * u, 32 - 8 * u, 3.3 * smooth((t - M0) / (M1 - M0)) * (1 - smooth((t - S0) / (S1 - S0))), mix((1.0, 0.86, 0.68), (1.0, 0.52, 0.28), smooth((t - (S0 - 7)) / 9))
 
 
-for name, where in (('MorningSun', morning_sun), ('AfternoonSun', afternoon_sun)):
+for name, sun_path in (('MorningSun', morning_sun), ('AfternoonSun', afternoon_sun)):
     li = bpy.data.lights.new(name, 'SUN')
     li.angle = math.radians(0.8)
     sun = K.link(bpy.data.objects.new(name, li))
@@ -181,7 +183,7 @@ for name, where in (('MorningSun', morning_sun), ('AfternoonSun', afternoon_sun)
     last = None
     for i in range(int(clock.END * 4) + 1):                 # four times a second
         t = i / 4
-        az, el, energy, colour = where(min(max(t, 0.0), S1))
+        az, el, energy, colour = sun_path(min(max(t, 0.0), S1))
         q = (-direction(az, el)).to_track_quat('-Z', 'Y')
         if last is not None and q.dot(last) < 0:
             q.negate()
@@ -248,11 +250,11 @@ stills = K.arg('still', '')
 if stills:
     for t in stills.split(','):
         scene.frame_set(frame(float(t)))
-        scene.render.filepath = os.path.join(HERE, 'cache', f'film-still-{t}.png')
+        scene.render.filepath = where.out(f'film-still-{t}.png')
         bpy.ops.render.render(write_still=True)
         print('STILL', t)
 else:
-    folder = os.path.join(HERE, 'cache', K.arg('folder', 'film'))
+    folder = where.out(K.arg('folder', 'film'))
     os.makedirs(folder, exist_ok=True)
     todo = range(frame(float(K.arg('from', 0))), frame(float(K.arg('to', clock.END))) + 1)
     for f in (reversed(todo) if '--reverse' in K.argv else todo):       # --reverse: a second Blender can work back from the end

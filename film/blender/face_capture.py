@@ -1,7 +1,7 @@
 """The talking face for the film: have Openspline animate the puck's face to each of the puck's lines, the
 way the hub does live, and keep the frames.
 
-  python face_capture.py            → cache/face/<n>/0001.jpg and on, 25 a second, one folder a line
+  python face_capture.py            → assets/face/<n>/0001.jpg and on (where.py), 25 a second, one folder a line
   python face_capture.py --borrow   Openspline has one worker, and a running hub keeps it. This ends the
                                     hub's session first (from the hub's own session.json) and takes the
                                     worker for under a minute; the hub opens a new session by itself
@@ -10,7 +10,9 @@ way the hub does live, and keep the frames.
 
 It speaks Openspline's own wire protocol, as hub/src/Plugins/Pucksley.Plugins.Speech/Openspline does:
 POST /v1/sessions with the portrait; a websocket for the audio going in; one for the frames coming out,
-each acknowledged. The portrait is the plugin's default face. The lines and their sound are film_voice.py's.
+each acknowledged. The portrait is the plugin's default face (NimbleHive/Pucksley:
+hub/src/Plugins/Pucksley.Plugins.Speech/Openspline/Faces/face-01.jpg), kept as assets/portrait.jpg.
+The lines and their sound are film_voice.py's.
 """
 import asyncio
 import base64
@@ -24,16 +26,21 @@ import requests
 import websockets
 
 import film_voice
+import where
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, 'cache', 'face')
-PORTRAIT = os.path.join(HERE, '..', '..', 'hub', 'src', 'Plugins', 'Pucksley.Plugins.Speech', 'Openspline', 'Faces', 'face-01.jpg')
+OUT = where.asset('face')
+PORTRAIT = where.asset('portrait.jpg')
 URL = 'http://127.0.0.1:7860'
 RATE = 24000
 
 
 def hub_session():
-    path = os.path.expandvars(r'%APPDATA%\Pucksley\plugin-data\openspline\session.json')
+    """The hub's own Openspline session, from the hub's data folder as the hub finds it (HubPaths.DataDir):
+    PUCKSLEY_DATA, else %AppData%\\Pucksley on Windows, else ~/.config/pucksley."""
+    data = os.environ.get('PUCKSLEY_DATA') or (os.path.join(os.environ.get('APPDATA', ''), 'Pucksley') if os.name == 'nt'
+                                                else os.path.join(os.path.expanduser('~'), '.config', 'pucksley'))
+    path = os.path.join(data, 'plugin-data', 'openspline', 'session.json')
     return json.load(open(path)) if os.path.exists(path) else None
 
 

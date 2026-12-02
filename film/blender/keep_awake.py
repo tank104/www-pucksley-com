@@ -1,7 +1,7 @@
 """Keep Windows from going to sleep while a render is writing files. This PC sleeps after half an hour
 without a key press, and the full-quality render takes all night.
 
-  python keep_awake.py "cache/film*hd*"
+  python keep_awake.py "$HOME/renders/pucksley/film1/out/film*hd*"
 
 It holds the PC awake (the screen may still turn off) for as long as something matching the pattern has
 changed in the last twenty minutes: a folder that got a new frame, the log. Then it ends by itself and the

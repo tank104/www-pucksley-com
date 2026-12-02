@@ -2,7 +2,7 @@
 
 Everything is in metres at true size (the puck is 49 mm across), the camera sits low, each shot has one
 motivated light, and the picture is finished afterwards by finish.py. The recipe is the one the Dimpkin
-Kickstarter film used (D:/git/www.dimpkin.com/design/kickstarter-film-drafts/blender), which follows
+Kickstarter film used (the www.dimpkin.com repository, film/blender), which follows
 "The Fable of Clawd".
 
 The puck's screen is never drawn by hand: it is one of the simulator's own pictures of the real faces
@@ -24,9 +24,12 @@ import bpy
 import bmesh
 from mathutils import Matrix, Vector
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import where
+
 HERE = os.path.dirname(os.path.abspath(__file__))
-PH = os.path.join(HERE, 'cache', 'polyhaven')
-CUT = os.path.join(HERE, 'cache', 'cut')
+PH = where.asset('polyhaven')
+CUT = where.out('cut')
 SCREENS = os.path.join(HERE, '..', 'screens')
 FONTS = os.path.join(HERE, '..', 'fonts')
 
@@ -396,7 +399,10 @@ def screen_mat(screen, glow_by=2.2):
     """The glass with one of the simulator's pictures alight on it."""
     m, nt, bsdf, _ = new_mat('Screen-' + screen)
     t = nt.nodes.new('ShaderNodeTexImage')
-    t.image = image(os.path.join(SCREENS, screen + '.png'))
+    path = os.path.join(SCREENS, screen + '.png')
+    if not os.path.exists(path):                     # one not kept in git (the talking face) is with the assets
+        path = where.asset(screen + '.png')
+    t.image = image(path)
     t.extension = 'CLIP'
     bsdf.inputs['Base Color'].default_value = (0.004, 0.004, 0.005, 1)
     bsdf.inputs['Roughness'].default_value = 0.06

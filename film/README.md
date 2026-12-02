@@ -27,20 +27,25 @@ It was made in the Pucksley repository (on the `tank104/Create-Video` branch, un
 
 ## What is not here
 
-Not in git, because of their size (about six gigabytes) or their licences:
+The film's working files are outside the repository, because of their size (about six gigabytes) or their licences.
+They are in `~/renders/pucksley/film1`, beside the other films' work in `~/renders`; set `PUCKSLEY_FILM_DIR` to use
+another folder. `blender/where.py` is the one place that says where, and every script asks it.
 
-- `blender/cache/`: every rendered frame, the voices already spoken, the downloaded music and sound effects, and the
-  Poly Haven textures and models (CC0, fetched by `blender/fetch_assets.py`).
-- `renders/`: the finished films. `pucksley-1080p-1.mp4` (1080p, 24 a second, 528 MB) is the one the site's copy is
-  made from; `pucksley-low-cut-1.mp4` and `-2.mp4` are the low-quality cuts.
-- `screens/30_talking_face.png`: a still of the talking face, which is a photograph of a real person from Openspline's
-  set of faces.
+- `assets/`: what was fetched or paid for once. The Poly Haven textures and models (CC0, `blender/fetch_assets.py`),
+  the music and its stems and the sound effects (Epidemic Sound), the lines already spoken (ElevenLabs and Azure,
+  paid per line), the talking face's frames from Openspline, its portrait (`portrait.jpg`, the hub's default face
+  `face-01.jpg`) and a still of it (`30_talking_face.png`). That face is AI-generated, not a photograph of a person.
+- `out/`: everything rendered or mixed from those, which can all be made again: the drawn pieces, every frame, the
+  finished frames, the sound tracks, stills and logs.
+- `out/renders/`: the finished films. `pucksley-1080p-1.mp4` (1080p, 24 a second, 528 MB) is the one the site's copy
+  is made from; `pucksley-low-cut-1.mp4` and `-2.mp4` are the low-quality cuts.
 
 ## Making it again
 
 Needs Blender 5.3, Python 3.12 with NumPy and Pillow, ffmpeg, and keys for ElevenLabs, Azure Speech and Epidemic
-Sound in the file named by `FILM_KEYS` (or `D:/tmp/Keys.txt`): see the top of `eleven.py`, `azure_tts.py` and
-`epidemic.py`. The keys are never in this repository.
+Sound in the file named by `FILM_KEYS` (or `~/renders/Keys.txt`, which the other films share): see the top of
+`eleven.py`, `azure_tts.py` and `epidemic.py`. The keys are never in this repository. The scripts run the Blender
+named by `BLENDER`, or `blender` if it is on the PATH, or `~/Applications/Blender/blender-5.3.0-linux-x64/blender`.
 
 ```
 bash film/blender/film_all.sh      # the low-quality cut: the picture, the music, the effects, the voices, joined

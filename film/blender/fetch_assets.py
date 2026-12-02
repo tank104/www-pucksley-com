@@ -1,4 +1,4 @@
-"""Download the free (CC0) Poly Haven assets the film's sets use into blender/cache/polyhaven.
+"""Download the free (CC0) Poly Haven assets the film's sets use into the film's assets (where.py).
 
   python film/blender/fetch_assets.py
 
@@ -8,8 +8,10 @@ import json
 import os
 import subprocess
 
+import where
+
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, 'cache', 'polyhaven')
+OUT = where.asset('polyhaven')
 API = 'https://api.polyhaven.com/files/'
 
 # the surfaces the sets stand on, one a set
