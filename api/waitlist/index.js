@@ -1,16 +1,16 @@
-// The early access form posts here. One row per request in Azure Table Storage: the address and
-// when it was left. The same Function as the sibling sites' waitlists.
+// The early access form posts here. One row per address in Azure Table Storage: the address and
+// when it was first left. The same Function as the sibling sites' waitlists.
 const { TableClient } = require('@azure/data-tables');
 const crypto = require('crypto');
+const { isFormPost, readFormPost, answerPage } = require('./form-post');
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-module.exports = async function (context, req) {
-  const email = String(req.body?.email ?? '').trim().toLowerCase();
+async function keep(context, address) {
+  const email = String(address ?? '').trim().toLowerCase();
 
   if (!EMAIL_RE.test(email) || email.length > 254) {
-    context.res = { status: 400, jsonBody: { error: 'A valid email is required.' } };
-    return;
+    return { status: 400, jsonBody: { error: 'A valid email is required.' } };
   }
 
   try {
@@ -20,13 +20,24 @@ module.exports = async function (context, req) {
     );
     await client.createEntity({
       partitionKey: 'waitlist',
-      rowKey: crypto.randomUUID(),
+      // Named after the address, so a second press of the button can't make a second row
+      rowKey: crypto.createHash('sha256').update(email).digest('hex'),
       email,
       submittedAt: new Date().toISOString(),
     });
-    context.res = { status: 200, jsonBody: { ok: true } };
   } catch (err) {
-    context.log.error('early access request failed', err);
-    context.res = { status: 500, jsonBody: { error: 'Something went wrong. Please try again.' } };
+    // Already on the list: the address is kept, which is what was asked for
+    if (err.details?.odataError?.code !== 'EntityAlreadyExists') {
+      context.log.error('early access request failed', err);
+      return { status: 500, jsonBody: { error: 'Something went wrong. Please try again.' } };
+    }
   }
+  return { status: 200, jsonBody: { ok: true } };
+}
+
+module.exports = async function (context, req) {
+  // The script sends JSON and reads the status. Without it the browser posts the form itself.
+  const formPost = isFormPost(req);
+  const result = await keep(context, (formPost ? readFormPost(req) : req.body)?.email);
+  context.res = formPost ? answerPage(result.status) : result;
 };
