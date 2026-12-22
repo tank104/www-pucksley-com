@@ -33,8 +33,8 @@ async function post(type, body) {
   return context.res;
 }
 // What the site's script sends, and what a browser sends for the form on its own.
-const fromScript = (email) => post('application/json', { email });
-const fromForm = (email) => post('application/x-www-form-urlencoded', new URLSearchParams({ email }).toString());
+const fromScript = (email, more) => post('application/json', { email, ...more });
+const fromForm = (email, more) => post('application/x-www-form-urlencoded', new URLSearchParams({ email, ...more }).toString());
 const addresses = () => [...rows.values()].map((r) => r.email);
 
 test("the script's request is answered as before", async () => {
@@ -97,4 +97,29 @@ test('the same address sent twice is one row, and both are told it worked', asyn
   assert.equal(rows.size, 1);
   await fromScript('b@example.com');
   assert.equal(rows.size, 2);
+});
+
+// pk_extra is a field people never see (EarlyAccess.astro): only a bot fills it in
+test('a filled trap field is answered like a success, and nothing is kept', async () => {
+  const script = await fromScript('bot@example.com', { pk_extra: 'x' });
+  const form = await fromForm('bot@example.com', { pk_extra: 'x' });
+  const badAddress = await fromForm('nope', { pk_extra: 'x' });
+  assert.equal(rows.size, 0);
+  assert.deepEqual(script, await fromScript('person@example.com'));
+  const success = await fromForm('person@example.com');
+  assert.deepEqual(form, success);
+  assert.deepEqual(badAddress, success);
+});
+
+test('an empty trap field, or none, changes nothing', async () => {
+  // None is what a page opened before the field existed sends
+  for (const res of [
+    await fromScript('a@example.com', { pk_extra: '' }),
+    await fromForm('b@example.com', { pk_extra: '' }),
+    await fromScript('c@example.com'),
+    await fromForm('d@example.com'),
+  ]) {
+    assert.equal(res.status, 200);
+  }
+  assert.deepEqual(addresses(), ['a@example.com', 'b@example.com', 'c@example.com', 'd@example.com']);
 });

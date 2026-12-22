@@ -12,6 +12,17 @@ test("the form still sends when its script doesn't run", () => {
   assert.doesNotMatch(form, /novalidate/i);
 });
 
+test('the trap field is out of sight and reach, and the script sends it too', () => {
+  const page = source('src/components/EarlyAccess.astro');
+  const [, wrapper, field] = page.match(/<div ([^>]*)>\s*<input ([^>]*name="pk_extra"[^>]*)>/);
+  // Hidden by the page itself, so it stays hidden if the stylesheet does not load
+  assert.match(wrapper, /style="display:none"/);
+  assert.match(wrapper, /aria-hidden="true"/);
+  assert.match(field, /tabindex="-1"/);
+  assert.match(field, /autocomplete="off"/);
+  assert.match(page, /JSON\.stringify\(\{ email: input\.value, pk_extra: /);
+});
+
 // Runs the expression in Seo.astro that writes the data for search engines into a script tag.
 test('page text can not end the script tag that holds the data for search engines', () => {
   const [, expression] = source('src/components/Seo.astro').match(/<script [^>]*set:html=\{(.+)\} \/>/);

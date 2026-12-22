@@ -39,6 +39,9 @@ async function keep(context, address) {
 module.exports = async function (context, req) {
   // The script sends JSON and reads the status. Without it the browser posts the form itself.
   const formPost = isFormPost(req);
-  const result = await keep(context, (formPost ? readFormPost(req) : req.body)?.email);
+  const fields = formPost ? readFormPost(req) : req.body;
+  // pk_extra is a field people never see (EarlyAccess.astro). Filled in means a bot: say it
+  // worked, and keep nothing.
+  const result = fields?.pk_extra ? { status: 200, jsonBody: { ok: true } } : await keep(context, fields?.email);
   context.res = formPost ? answerPage(result.status) : result;
 };
