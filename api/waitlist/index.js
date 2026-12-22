@@ -9,7 +9,8 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 async function keep(context, address) {
   const email = String(address ?? '').trim().toLowerCase();
 
-  if (!EMAIL_RE.test(email) || email.length > 254) {
+  // Length first: the pattern slows badly on long text
+  if (email.length > 254 || !EMAIL_RE.test(email)) {
     return { status: 400, jsonBody: { error: 'A valid email is required.' } };
   }
 

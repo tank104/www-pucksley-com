@@ -64,6 +64,16 @@ test('a bad address gets a page that says so, keeps nothing and repeats nothing 
   assert.equal(rows.size, 0);
 });
 
+// The address pattern slows badly on long text, so length is checked before it
+test('a very long address is refused at once', async () => {
+  const long = `a@${'.'.repeat(100_000)}@`;
+  const started = performance.now();
+  assert.equal((await fromScript(long)).status, 400);
+  assert.equal((await fromForm(long)).status, 400);
+  assert.ok(performance.now() - started < 1000);
+  assert.equal(rows.size, 0);
+});
+
 test('nothing stored is never answered as success', async () => {
   for (const error of [
     new Error('network'),
