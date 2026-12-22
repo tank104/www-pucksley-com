@@ -26,8 +26,8 @@ env:
   AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
 
 jobs:
-  # Build on every push and PR, forks included. No Azure needed: the type
-  # check and the build.
+  # Build on every push and PR, forks included. No Azure needed: the tests, the
+  # type check and the build.
   test:
     runs-on: ubuntu-latest
     permissions:
@@ -39,6 +39,8 @@ jobs:
           node-version: '22'
           cache: 'npm'
       - run: npm ci
+      - run: npm ci --prefix api
+      - run: npm test
       - run: npm run check
       - run: npm run build
 

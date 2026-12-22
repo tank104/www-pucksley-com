@@ -20,6 +20,7 @@ npm run dev        # http://localhost:4336
 npm run build      # static build to dist/
 npm run preview    # serve the build
 npm run check      # type-check the Astro and TypeScript files
+npm test           # the tests in tests/ (first: npm ci --prefix api)
 ```
 
 The dev server is on port 4336 so it can run beside the sibling sites (4331 to 4335).
@@ -38,6 +39,8 @@ its "that did not go through" message and the address to write to.
 | Site name, contact address, footer, copyright | `src/content/settings/site.json` |
 | The getting-started instructions | `src/pages/get-started.astro` |
 | The film: its files, length, chapters and every line it says | `src/lib/films.ts` |
+| The smaller copy of the film's poster that the pages show, made at build | `src/lib/small-image.ts` |
+| The page the email form answers with when the site's script has not run. It repeats the form's words and the contact address | `api/waitlist/form-post.js` |
 | Nav items, GitHub links, the board's name | `src/lib/site.ts` |
 | The look: colours, type, every section's style | `src/styles/global.css` (tokens at the top, repeated in `tailwind.config.mjs`) |
 | The logo | `src/lib/logo.ts`, made by `design/logo.py` |
@@ -87,7 +90,7 @@ copies in `public/videos/` are made, and [`film/README.md`](film/README.md) for 
 Azure Static Web Apps, set up with Bicep (`infra/`) and deployed by GitHub Actions (`.github/workflows/`), the same
 shape as the sibling sites, with a `pk-*` naming convention, in the owner's Personal Azure subscription.
 
-There is one environment, prd. (There is no staging: pull requests are checked by the build, then go live when merged.)
+There is one environment, prd. (There is no staging: pull requests are checked by the tests, the type check and the build, then go live when merged.)
 
 | | prd |
 |---|---|
@@ -123,7 +126,7 @@ and "Pucksley www DNS Deployer", deployment operations only, on `global`, for th
 repository's `AZURE_TENANT_ID` and `AZURE_SUBSCRIPTION_ID` variables and the environment's `AZURE_CLIENT_ID`, and
 limits the `prd` environment to `main`.
 
-Pull requests run the type check and the build (`test`), and get no Azure sign-in. `main` is protected: changes arrive by pull request, `test` must pass, and there are
+Pull requests run the tests, the type check and the build (`test`), and get no Azure sign-in. `main` is protected: changes arrive by pull request, `test` must pass, and there are
 no force-pushes or deletion. Only the maintainer can merge, and every pull request asks them for a review
 ([`.github/CODEOWNERS`](.github/CODEOWNERS)).
 
@@ -131,7 +134,7 @@ no force-pushes or deletion. Only the maintainer can merge, and every pull reque
 
 Issues and pull requests are welcome, here for the website and at
 [tank104/Pucksley](https://github.com/tank104/Pucksley) for the puck, the hub and its plugins. For the site, run
-`npm run check` and `npm run build` before you open a pull request, and keep the copy to what the project's README
+`npm test`, `npm run check` and `npm run build` before you open a pull request, and keep the copy to what the project's README
 says Pucksley does.
 
 ## Licence
