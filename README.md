@@ -12,7 +12,7 @@ privacy page and a 404. No analytics, no cookies, no third-party scripts. It als
 
 ## Run it
 
-Needs Node 22.12 or later.
+Needs Node 22.23.4 or later.
 
 ```
 npm install
