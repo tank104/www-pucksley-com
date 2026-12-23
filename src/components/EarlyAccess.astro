@@ -1,6 +1,7 @@
 ---
 // The early access form. Posts to the /api/waitlist Function (api/waitlist), which keeps the
-// address and the time it was left, as on the sibling sites. Without script, or if the request
+// address and the time it was left, as on the sibling sites. Without script the browser posts the
+// form itself and the Function answers with a page (api/waitlist/form-post.js). If the request
 // fails, the visitor is told and given the address to write to instead.
 import Section from './Section.astro';
 import Logo from './Logo.astro';
@@ -15,7 +16,12 @@ const site = await reader.singletons.siteSettings.read();
   <h2 id="access-heading">{a.heading}</h2>
   <p class="lede">{a.lede}</p>
 
-  <form class="form" id="accessForm" novalidate>
+  <form class="form" id="accessForm" method="post" action="/api/waitlist">
+    {/* A trap for bots that fill in every field. Hidden here and not in the stylesheet, and named
+        so that no browser or password manager fills it in. */}
+    <div style="display:none" aria-hidden="true">
+      <input type="text" name="pk_extra" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" />
+    </div>
     <div class="form-row">
       <label class="sr-only" for="accessEmail">{a.emailLabel}</label>
       <input type="email" id="accessEmail" name="email" required autocomplete="email" placeholder={a.emailPlaceholder} />
@@ -51,7 +57,7 @@ const site = await reader.singletons.siteSettings.read();
       const res = await fetch('/api/waitlist', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: input.value }),
+        body: JSON.stringify({ email: input.value, pk_extra: form.querySelector<HTMLInputElement>('[name="pk_extra"]')?.value }),
       });
       if (!res.ok) throw new Error('request failed');
       document.getElementById('early-access')?.classList.add('done');
