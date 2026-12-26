@@ -25,14 +25,14 @@ npm test           # the tests in tests/ (first: npm ci --prefix api)
 
 The dev server is on port 4336 so it can run beside the sibling sites (4331 to 4335).
 
-`npm run dev` and `npm run preview` do not run the early access Function (`api/waitlist`), so locally the form shows
-its "that did not go through" message and the address to write to.
+The site has no form any more. The Function its old email sign-up posted to (`api/waitlist`) and the table of addresses
+are still there, and are still deployed; no page uses them.
 
 ## What is where
 
 | What | Where |
 |---|---|
-| The home page's words: hero, the day's intro, how it works, where it thinks, build your own, the email form, footer links | `src/content/pages/home.json` |
+| The home page's words: hero, the day's intro, how it works, where it thinks, build your own, footer links | `src/content/pages/home.json` |
 | The film's day, one moment per file, in order | `src/content/moments/` |
 | What it runs: one plugin per file | `src/content/plugins/` |
 | The questions | `src/content/faq/` |
@@ -40,7 +40,6 @@ its "that did not go through" message and the address to write to.
 | The getting-started instructions | `src/pages/get-started.astro` |
 | The film: its files, length, chapters and every line it says | `src/lib/films.ts` |
 | The smaller copy of the film's poster that the pages show, made at build | `src/lib/small-image.ts` |
-| The page the email form answers with when the site's script has not run. It repeats the form's words and the contact address | `api/waitlist/form-post.js` |
 | Nav items, GitHub links, the board's name | `src/lib/site.ts` |
 | The look: colours, type, every section's style | `src/styles/global.css` (tokens at the top, repeated in `tailwind.config.mjs`) |
 | The logo | `src/lib/logo.ts`, made by `design/logo.py` |
@@ -101,8 +100,8 @@ There is one environment, prd. (There is no staging: pull requests are checked b
 | GitHub Environment | `prd` |
 | OIDC app registration | `pk-www-prd-github` |
 
-The Bicep (`infra/main.bicep`) makes the Static Web App, App Insights, the storage table the email form
-writes to (`api/waitlist`), and its own CNAME in the pucksley.com zone. prd also points the bare `pucksley.com` at its
+The Bicep (`infra/main.bicep`) makes the Static Web App, App Insights, the storage table the old email
+form wrote to (`api/waitlist`), and its own CNAME in the pucksley.com zone. prd also points the bare `pucksley.com` at its
 Static Web App, with an Azure DNS alias record (an apex cannot be a CNAME).
 
 The workflow then registers each hostname on the Static Web App, once, without waiting: Azure validates it and issues

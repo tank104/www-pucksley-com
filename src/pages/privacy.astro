@@ -1,5 +1,7 @@
 ---
-// What this website keeps. It covers the site only: Pucksley, the product, is not on sale yet.
+// What this website keeps. It covers the site only: Pucksley itself is not for sale, people build
+// and run their own. The site no longer asks for email addresses, but the ones left with its old sign-up
+// form are still held (the `waitlist` table, infra/modules/storage.bicep), so the page still says so.
 // Change `lastUpdated` whenever the page's meaning changes.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
@@ -7,9 +9,9 @@ import { reader } from '../lib/content';
 
 const site = await reader.singletons.siteSettings.read();
 const email = site?.contactEmail ?? 'hello@nimblehive.com';
-const lastUpdated = '18 November 2026';
+const lastUpdated = '26 December 2026';
 ---
-<BaseLayout title="Privacy: Pucksley" description="What the Pucksley website keeps: no cookies, no analytics, and one email address if you ask to hear when it is ready.">
+<BaseLayout title="Privacy: Pucksley" description="What the Pucksley website keeps: no cookies, no analytics, and any email address left with our old sign-up form.">
   <Section surface="card" air="hero" id="top" wrapClass="narrow" class="prose">
     <p class="eyebrow">Privacy</p>
     <h1>What this site keeps.</h1>
@@ -21,11 +23,12 @@ const lastUpdated = '18 November 2026';
       visiting it sends nothing to anyone else.
     </p>
 
-    <h2>If you ask to hear when it is ready</h2>
+    <h2>If you left us your email address</h2>
     <p>
-      We keep the email address you give us and the time you gave it, so that we can write to you when there is a puck you can have.
-      It is kept in our own storage, not in a mailing-list service. We do not share it or sell it, and we do not use it for anything
-      else.
+      This site used to have a form for people who wanted to hear from us if there was ever a ready-made puck. There will not be
+      one, so the form is gone and the site no longer asks for your address. If you left yours, we still have it and the time you
+      gave it. It is kept in our own storage, not in a mailing-list service. We only wanted it to send you that news, and we
+      do not share it, sell it or use it for anything else.
     </p>
     <p>
       To have it removed, write to <a class="textlink" href={`mailto:${email}`}>{email}</a> from that address and we will delete it.
@@ -38,8 +41,9 @@ const lastUpdated = '18 November 2026';
 
     <h2>Pucksley itself</h2>
     <p>
-      This page is about the website. Pucksley, the puck and its hub, is not on sale yet. When it is, this page will say what it keeps,
-      where what you say to it goes, and what leaves your home.
+      This page is about the website. Pucksley, the puck and its hub, is not for sale: you build it and run it yourself. “What
+      leaves the house?” in <a class="textlink" href="/#questions">the questions</a> says where your words go, and
+      <a class="textlink" href="/get-started/#direct">Get started</a> says what changes when the hub is off.
     </p>
 
     <h2>Questions</h2>
