@@ -1,8 +1,7 @@
 // www.pucksley.com: the prd environment of the site. The same shape as the sibling sites'
-// infra: a Static Web App with managed Functions (api/), App Insights, a storage table for the email
-// form, and the env's CNAME written cross-RG into the pucksley.com zone in `global`. Deployed by
-// .github/workflows/deploy.yml into pk-www-{env}; the RGs, the zone and the deploy identities come
-// from infra/bootstrap.ps1.
+// infra, without their Functions: a Static Web App, and the env's CNAME written cross-RG into the
+// pucksley.com zone in `global`. Deployed by .github/workflows/deploy.yml into pk-www-{env}; the RGs,
+// the zone and the deploy identities come from infra/bootstrap.ps1.
 
 targetScope = 'resourceGroup'
 
@@ -11,9 +10,6 @@ targetScope = 'resourceGroup'
   'prd'
 ])
 param env string
-
-@description('Azure region for non-SWA resources.')
-param location string = 'australiaeast'
 
 @description('Azure region for the Static Web App. SWA is not available in australiaeast.')
 param swaLocation string = 'eastasia'
@@ -36,31 +32,12 @@ param dnsResourceGroup string = 'global'
 
 var prefix = 'pk-${env}-www'
 
-module monitoring 'modules/monitoring.bicep' = {
-  name: 'monitoring'
-  params: {
-    location: location
-    prefix: prefix
-  }
-}
-
-module storage 'modules/storage.bicep' = {
-  name: 'storage'
-  params: {
-    location: location
-    prefix: prefix
-  }
-}
-
 module swa 'modules/swa.bicep' = {
   name: 'swa'
   params: {
     location: swaLocation
     prefix: prefix
     sku: swaSku
-    appInsightsConnectionString: monitoring.outputs.appInsightsConnectionString
-    waitlistStorageConnectionString: storage.outputs.connectionString
-    waitlistTableName: storage.outputs.tableName
   }
 }
 

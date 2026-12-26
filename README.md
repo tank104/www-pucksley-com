@@ -20,13 +20,12 @@ npm run dev        # http://localhost:4336
 npm run build      # static build to dist/
 npm run preview    # serve the build
 npm run check      # type-check the Astro and TypeScript files
-npm test           # the tests in tests/ (first: npm ci --prefix api)
+npm test           # the tests in tests/
 ```
 
 The dev server is on port 4336 so it can run beside the sibling sites (4331 to 4335).
 
-The site has no form any more. The Function its old email sign-up posted to (`api/waitlist`) and the table of addresses
-are still there, and are still deployed; no page uses them.
+The site is static files only: no forms, no server code and no database.
 
 ## What is where
 
@@ -87,7 +86,7 @@ copies in `public/videos/` are made, and [`film/README.md`](film/README.md) for 
 ## Hosting
 
 Azure Static Web Apps, set up with Bicep (`infra/`) and deployed by GitHub Actions (`.github/workflows/`), the same
-shape as the sibling sites, with a `pk-*` naming convention, in the owner's Personal Azure subscription.
+shape as the sibling sites but without their Functions, with a `pk-*` naming convention, in the owner's Personal Azure subscription.
 
 There is one environment, prd. (There is no staging: pull requests are checked by the tests, the type check and the build, then go live when merged.)
 
@@ -100,9 +99,8 @@ There is one environment, prd. (There is no staging: pull requests are checked b
 | GitHub Environment | `prd` |
 | OIDC app registration | `pk-www-prd-github` |
 
-The Bicep (`infra/main.bicep`) makes the Static Web App, App Insights, the storage table the old email
-form wrote to (`api/waitlist`), and its own CNAME in the pucksley.com zone. prd also points the bare `pucksley.com` at its
-Static Web App, with an Azure DNS alias record (an apex cannot be a CNAME).
+The Bicep (`infra/main.bicep`) makes the Static Web App and its own CNAME in the pucksley.com zone. prd also points the
+bare `pucksley.com` at its Static Web App, with an Azure DNS alias record (an apex cannot be a CNAME).
 
 The workflow then registers each hostname on the Static Web App, once, without waiting: Azure validates it and issues
 the certificate in the background. `www` validates by its CNAME. The apex validates by a token, which

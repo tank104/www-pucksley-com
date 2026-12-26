@@ -1,7 +1,6 @@
 ---
 // What this website keeps. It covers the site only: Pucksley itself is not for sale, people build
-// and run their own. The site no longer asks for email addresses, but the ones left with its old sign-up
-// form are still held (the `waitlist` table, infra/modules/storage.bicep), so the page still says so.
+// and run their own. The site is static files with no form, so it asks for nothing and holds nothing.
 // Change `lastUpdated` whenever the page's meaning changes.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
@@ -11,7 +10,7 @@ const site = await reader.singletons.siteSettings.read();
 const email = site?.contactEmail ?? 'hello@nimblehive.com';
 const lastUpdated = '26 December 2026';
 ---
-<BaseLayout title="Privacy: Pucksley" description="What the Pucksley website keeps: no cookies, no analytics, and any email address left with our old sign-up form.">
+<BaseLayout title="Privacy: Pucksley" description="What the Pucksley website keeps: nothing about you. No cookies, no analytics, no forms.">
   <Section surface="card" air="hero" id="top" wrapClass="narrow" class="prose">
     <p class="eyebrow">Privacy</p>
     <h1>What this site keeps.</h1>
@@ -19,19 +18,10 @@ const lastUpdated = '26 December 2026';
 
     <h2>The short version</h2>
     <p>
-      This website sets no cookies and loads no analytics. Its typeface, pictures and film are served from the site itself, so
-      visiting it sends nothing to anyone else.
-    </p>
-
-    <h2>If you left us your email address</h2>
-    <p>
-      This site used to have a form for people who wanted to hear from us if there was ever a ready-made puck. There will not be
-      one, so the form is gone and the site no longer asks for your address. If you left yours, we still have it and the time you
-      gave it. It is kept in our own storage, not in a mailing-list service. We only wanted it to send you that news, and we
-      do not share it, sell it or use it for anything else.
-    </p>
-    <p>
-      To have it removed, write to <a class="textlink" href={`mailto:${email}`}>{email}</a> from that address and we will delete it.
+      Nothing about you. This website sets no cookies, loads no analytics and has no forms, so it never asks for your email
+      address, and we hold no addresses from it. Its typeface, pictures and film are served from the site itself, so visiting it
+      sends nothing to anyone but its host, Microsoft Azure, which needs your IP address to send you the pages. We keep no log
+      of visits.
     </p>
 
     <h2>The film</h2>
