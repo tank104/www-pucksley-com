@@ -1,7 +1,7 @@
 ---
 // The home page follows the film: the hero and "A day on the bench" itself, then the film's day a
-// moment at a time, how the puck is used, what it runs, where it thinks, how to build one, the
-// questions, and the form for hearing about a ready-made puck.
+// moment at a time, how the puck is used, what it runs, where it thinks, how to build one, and
+// the questions.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import Day from '../components/Day.astro';
@@ -10,7 +10,6 @@ import Runs from '../components/Runs.astro';
 import Hub from '../components/Hub.astro';
 import Build from '../components/Build.astro';
 import Faq from '../components/Faq.astro';
-import EarlyAccess from '../components/EarlyAccess.astro';
 import { reader, getMoments, getPlugins, getFaqItems } from '../lib/content';
 import { A_DAY, videoObject } from '../lib/films';
 
@@ -29,5 +28,4 @@ const faqItems = await getFaqItems();
   <Hub hub={home.hub} />
   <Build build={home.build} />
   <Faq intro={home.faqIntro} items={faqItems} />
-  <EarlyAccess access={home.access} />
 </BaseLayout>

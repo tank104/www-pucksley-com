@@ -12,9 +12,8 @@ voices, the music and the effects all read.
 
 - **The idea:** option C of the three mixes of "One puck, the whole house" and "A day on the bench": both
   at once, no cut.
-- **Where it is going:** the website, GitHub and social first, and Kickstarter too. So the puck is a render
-  for now and has to stay swappable: Kickstarter does not allow photorealistic renders of the product, and
-  that version needs the puck filmed.
+- **Where it is going:** the website, GitHub and social. The puck is a render. (A Kickstarter version was
+  planned too. It is dropped: Pucksley will not be sold.)
 - **Voices:** a person asks (ElevenLabs "Brian"), the puck answers (Azure "Annette", the voice the real puck
   speaks with by default). Both are AI voices.
 - **Music:** there is none until somebody asks for it. The score is what the house is playing.
@@ -62,5 +61,4 @@ voices, the music and the effects all read.
 - **The real puck's colour.** The render's case is black anodised aluminium, which is a guess.
 - **Check on the real puck** that every beat works as shown: grouping two Sonos rooms by voice, the TV, a
   lamp on a plug, the heating by half a degree, the PC shutdown asking first, and "everything off".
-- **Kickstarter version:** the puck filmed, not rendered.
 - **The spark** is still on the clock and listening screens.

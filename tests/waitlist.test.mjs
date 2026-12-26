@@ -99,7 +99,7 @@ test('the same address sent twice is one row, and both are told it worked', asyn
   assert.equal(rows.size, 2);
 });
 
-// pk_extra is a field people never see (EarlyAccess.astro): only a bot fills it in
+// pk_extra was the old form's hidden field: only a bot fills it in
 test('a filled trap field is answered like a success, and nothing is kept', async () => {
   const script = await fromScript('bot@example.com', { pk_extra: 'x' });
   const form = await fromForm('bot@example.com', { pk_extra: 'x' });
