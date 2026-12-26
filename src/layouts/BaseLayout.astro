@@ -5,6 +5,8 @@ import '../styles/global.css';
 import Seo from '../components/Seo.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import ConsentHead from '../consent/ConsentHead.astro';
+import ConsentBanner from '../consent/ConsentBanner.astro';
 
 interface Props {
   title?: string;
@@ -20,9 +22,12 @@ interface Props {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* Google Analytics, and the choice to turn it off (src/consent/, docs/ANALYTICS.md) */}
+    <ConsentHead />
     <Seo {...Astro.props} />
   </head>
   <body>
+    <ConsentBanner />
     <a class="skip" href="#main">Skip to content</a>
     <Nav />
     <main id="main">

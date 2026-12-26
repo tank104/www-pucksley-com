@@ -7,8 +7,9 @@ puck for the kitchen bench, and a hub at home that runs Claude with tools for th
 [Build your own](https://www.pucksley.com/get-started/) · [MIT licence](LICENSE)
 
 An Astro + Tailwind static site: one scrolling home page that follows the film, a getting-started page, `/videos`, a
-privacy page and a 404. No analytics, no cookies, no third-party scripts. It also holds the source of the film itself
-(`film/`) and the logos (`design/`).
+privacy page and a 404. Google Analytics, through Google Tag Manager, counts visits; visitors can turn it off
+([`docs/ANALYTICS.md`](docs/ANALYTICS.md)). It also holds the source of the film itself (`film/`) and the logos
+(`design/`).
 
 ## Run it
 
@@ -40,6 +41,7 @@ The site is static files only: no forms, no server code and no database.
 | The film: its files, length, chapters and every line it says | `src/lib/films.ts` |
 | The smaller copy of the film's poster that the pages show, made at build | `src/lib/small-image.ts` |
 | Nav items, GitHub links, the board's name | `src/lib/site.ts` |
+| Google Analytics, and the notice to turn it off | `src/consent/`, [`docs/ANALYTICS.md`](docs/ANALYTICS.md) |
 | The look: colours, type, every section's style | `src/styles/global.css` (tokens at the top, repeated in `tailwind.config.mjs`) |
 | The logo | `src/lib/logo.ts`, made by `design/logo.py` |
 

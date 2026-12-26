@@ -1,0 +1,70 @@
+---
+// The cookie notice. In every page's HTML, but only shown once consent.js has put
+// consent-open on <html>, when the site's font is there; without script, never.
+// Its words follow whether Google Analytics is running (consent-on), so that they are true
+// in either setting and for someone who comes back to change their mind.
+// Not a dialog: the page stays usable, and it is first in the reading and tab order.
+// Small on purpose: the page's own buttons should stay in sight. The rest is on the privacy page.
+---
+<section id="consent" tabindex="-1" aria-labelledby="consent-title" data-nosnippet class="consent">
+  <div class="consent-card">
+    <div>
+      <p id="consent-title" class="consent-title">
+        <span class="consent-if-on">Statistics cookies are on</span>
+        <span class="consent-if-off">Allow statistics cookies?</span>
+      </p>
+      <p>Google Analytics counts visits here. <a href="/privacy/">Privacy</a></p>
+    </div>
+    <div class="consent-buttons">
+      <button type="button" data-consent="no">
+        <span class="consent-if-on">Turn off</span><span class="consent-if-off">No thanks</span>
+      </button>
+      <button type="button" data-consent="yes">
+        <span class="consent-if-on">OK</span><span class="consent-if-off">Accept</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .consent {
+    position: fixed; inset: auto 0 0; z-index: 8000; padding: 10px;
+    background: none; outline: 0; pointer-events: none;
+  }
+  /* A card from the film's card house: white on whatever the page is doing behind it. */
+  .consent-card {
+    pointer-events: auto; max-width: 440px; max-height: calc(100dvh - 120px); margin: 0 auto; overflow-y: auto;
+    padding: 8px 14px 10px; border-radius: var(--r-lg);
+    background: var(--card); border: 1px solid var(--bench); box-shadow: 0 12px 34px rgba(0, 0, 0, .34);
+    font-size: 14px; line-height: 1.35; color: var(--ink-soft);
+  }
+  .consent-title { font-size: 17px; font-weight: 900; line-height: 1.3; color: var(--ink); }
+  .consent-card a { padding: 12px 0; font-weight: 800; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  /* Both answers look the same: neither is the one the page wants. */
+  .consent-buttons {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr)); gap: 10px; margin-top: 8px;
+  }
+  .consent-buttons button {
+    min-height: 44px; padding: 4px 18px; border-radius: 999px; cursor: pointer;
+    border: 2px solid var(--ink); background: transparent; color: var(--ink);
+    font: 800 15px/1.2 var(--sans); transition: background .16s ease;
+  }
+  .consent-buttons button:hover { background: var(--card-deep); }
+  @media (min-width: 961px) {
+    .consent-card {
+      display: flex; align-items: center; gap: 28px; width: fit-content; max-width: 100%; margin: 0 0 0 auto;
+      padding: 12px 14px 12px 22px;
+    }
+    .consent-buttons { flex: 0 0 auto; width: 260px; margin: 0; }
+  }
+  .consent[style*='font-family'] button { font-family: inherit; }
+  @media print { .consent { display: none; } }
+
+  html:not(.consent-open) .consent,
+  html:not(.consent-asked) .consent-link,
+  html:not(.consent-on) .consent-if-on,
+  html.consent-on .consent-if-off {
+    display: none;
+  }
+  html.consent-open { scroll-padding-bottom: var(--consent-height, 0); }
+</style>

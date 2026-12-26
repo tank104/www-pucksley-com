@@ -305,7 +305,7 @@ section[data-air="hero"] { padding: calc(var(--navh) + 84px) 0 96px; }
 .faq-item p { padding: 0 40px 24px 0; font-size: 17px; line-height: 1.62; color: var(--muted); }
 
 /* ============================ FOOTER ============================ */
-.foot { --pad-y: 72px; border-top: 1px solid var(--hair); }
+.foot { --pad-y: 72px; border-top: 1px solid var(--hair); padding-bottom: calc(var(--pad-y) + var(--consent-height, 0px)); }
 .foot-top { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, .8fr) minmax(0, 1fr); gap: 48px; align-items: start; }
 .foot-line { margin-top: 14px; font-weight: 800; color: var(--yellow); }
 .foot-blurb { margin-top: 14px; font-size: 15.5px; line-height: 1.6; color: var(--muted); max-width: 50ch; }
@@ -313,6 +313,9 @@ section[data-air="hero"] { padding: calc(var(--navh) + 84px) 0 96px; }
 .foot-links .eyebrow { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 6px; }
 .foot-links a { color: var(--muted); }
 .foot-links a:hover { color: var(--fg); }
+/* "Cookie choices" (src/consent/) is a button that looks like the links beside it. */
+.foot-links button { justify-self: start; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; cursor: pointer; }
+.foot-links button:hover { color: var(--fg); }
 .foot-bottom { margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--hair); font-size: 13.5px; color: var(--muted); }
 
 /* ============================ BUILD ============================ */
@@ -396,6 +399,8 @@ pre.code code { display: block; padding: 14px 16px; border-radius: var(--r); bac
 .prose h2 { font-size: 26px; margin-top: 44px; }
 .prose p { margin-top: 14px; font-size: 18px; line-height: 1.65; }
 .prose .updated { margin-top: 18px; font-size: 15px; color: var(--muted); }
+/* A button in a sentence (the privacy page's "turn it off"). */
+.prose .as-link { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 
 /* ============================ 404 ============================ */
 .notfound { text-align: center; min-height: 80vh; }
