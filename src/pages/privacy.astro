@@ -1,6 +1,8 @@
 ---
-// What this website keeps. It covers the site only: Pucksley itself is not for sale, people build
-// and run their own. The site is static files with no form, so it asks for nothing and holds nothing.
+// What this website counts and keeps. It covers the site only: Pucksley itself is not for sale, people
+// build and run their own, and neither the puck nor its hub uses Google Analytics. The site is static
+// files with no form. "Google Analytics" below describes src/consent/trackers.js and what the tag in
+// Tag Manager records: change them together (docs/ANALYTICS.md).
 // Change `lastUpdated` whenever the page's meaning changes.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
@@ -8,9 +10,9 @@ import { reader } from '../lib/content';
 
 const site = await reader.singletons.siteSettings.read();
 const email = site?.contactEmail ?? 'hello@nimblehive.com';
-const lastUpdated = '26 December 2026';
+const lastUpdated = '27 December 2026';
 ---
-<BaseLayout title="Privacy: Pucksley" description="What the Pucksley website keeps: nothing about you. No cookies, no analytics, no forms.">
+<BaseLayout title="Privacy: Pucksley" description="What the Pucksley website counts: visits, with Google Analytics, which you can turn off. No forms.">
   <Section surface="card" air="hero" id="top" wrapClass="narrow" class="prose">
     <p class="eyebrow">Privacy</p>
     <h1>What this site keeps.</h1>
@@ -18,22 +20,53 @@ const lastUpdated = '26 December 2026';
 
     <h2>The short version</h2>
     <p>
-      Nothing about you. This website sets no cookies, loads no analytics and has no forms, so it never asks for your email
-      address, and we hold no addresses from it. Its typeface, pictures and film are served from the site itself, so visiting it
-      sends nothing to anyone but its host, Microsoft Azure, which needs your IP address to send you the pages. We keep no log
-      of visits.
+      This website counts its visits with Google Analytics, which sets cookies in your browser. It is on when you arrive, and
+      you can <button type="button" class="as-link" data-consent="open">turn it off</button>. The site has no forms, so it
+      never asks for your email address, and we hold no addresses from it.
+    </p>
+    <p>
+      Its typeface, pictures and film are served from the site itself. Its host, Microsoft Azure, needs your IP address to send
+      you the pages, and we keep no log of visits of our own. The only other company the pages send anything to by themselves is
+      Google.
+    </p>
+
+    <h2>Google Analytics</h2>
+    <p>
+      This website, pucksley.com, uses Google Analytics, through Google Tag Manager, to count its visitors and see which pages
+      they read. Pucksley itself, the puck and its hub, does not use either.
+    </p>
+    <p>
+      Google is told the pages you open, with their full addresses (which can carry a tag from an ad or a link you followed),
+      the page that sent you, how long you stay, when you get near the bottom of a page, and the links you follow to other
+      websites, such as GitHub. With that go your kind of device and browser, its screen size and language, and roughly where
+      you are, which Google works out from your IP address. It is not told that you played the film, or what you type.
+    </p>
+    <p>
+      Its cookies, whose names start with <code>_ga</code>, tell one visit from the next. They last for up to two years.
+    </p>
+    <p>
+      Google Analytics is on when you arrive. You can
+      <button type="button" class="as-link" data-consent="open">turn it off, or on again</button>, at any time. If your
+      browser’s time zone is in the European Economic Area, the United Kingdom or Switzerland, or we can’t tell where it is, a
+      small notice offers the same when you arrive, and so does “Cookie choices” at the foot of every page.
+    </p>
+    <p>
+      When you turn it off, nothing more is sent from this website to Google, and we remove Google Analytics’ cookies from
+      pucksley.com. The website works the same without them. Your choice is kept in this browser only: if its storage is
+      cleared, Google Analytics is on again.
     </p>
 
     <h2>The film</h2>
     <p>
-      The film on this site is an ordinary video file. Nothing is fetched until you press play, and playing it is not recorded.
+      The film on this site is an ordinary video file. Nothing is fetched until you press play, and playing it is not
+      recorded.
     </p>
 
     <h2>Pucksley itself</h2>
     <p>
-      This page is about the website. Pucksley, the puck and its hub, is not for sale: you build it and run it yourself. “What
-      leaves the house?” in <a class="textlink" href="/#questions">the questions</a> says where your words go, and
-      <a class="textlink" href="/get-started/#direct">Get started</a> says what changes when the hub is off.
+      The rest of this page is about the website. Pucksley, the puck and its hub, is not for sale: you build it and run it
+      yourself. “What leaves the house?” in <a class="textlink" href="/#questions">the questions</a> says where your words go,
+      and <a class="textlink" href="/get-started/#direct">Get started</a> says what changes when the hub is off.
     </p>
 
     <h2>Questions</h2>

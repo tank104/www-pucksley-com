@@ -28,6 +28,7 @@ const code = [
       <nav class="foot-links" aria-label="This site">
         <p class="eyebrow">The site</p>
         {links.map((l) => <a href={l.href}>{l.label}</a>)}
+        <button type="button" class="consent-link" data-consent="open">Cookie choices</button>
       </nav>
       <nav class="foot-links" aria-label="The code">
         <p class="eyebrow"><GithubIcon size={13} /> The code</p>

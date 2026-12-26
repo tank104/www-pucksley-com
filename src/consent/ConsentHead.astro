@@ -1,0 +1,13 @@
+---
+// The consent rule and this site's trackers in one inline script. First in the <head>
+// after the meta tags; the banner (ConsentBanner.astro) goes first in the <body>.
+import consent from './consent.js?raw';
+import trackers from './trackers.js?raw';
+
+const code = [consent, trackers]
+  .join('\n')
+  .replace(/^export /gm, '')
+  .replace(/^\s*\/\*\*[\s\S]*?\*\/\n/gm, '')
+  .replace(/^\s*\/\/.*\n/gm, '');
+---
+<script is:inline set:html={`(function () {\n${code}startConsent(window, site);\n})();`}></script>
