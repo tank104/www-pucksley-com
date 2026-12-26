@@ -39,7 +39,6 @@ jobs:
           node-version: '22'
           cache: 'npm'
       - run: npm ci
-      - run: npm ci --prefix api
       - run: npm test
       - run: npm run check
       - run: npm run build
@@ -198,5 +197,4 @@ jobs:
           azure_static_web_apps_api_token: ${{ steps.token.outputs.token }}
           action: upload
           app_location: dist
-          api_location: api
           skip_app_build: true
