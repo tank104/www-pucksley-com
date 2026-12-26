@@ -86,7 +86,7 @@ copies in `public/videos/` are made, and [`film/README.md`](film/README.md) for 
 ## Hosting
 
 Azure Static Web Apps, set up with Bicep (`infra/`) and deployed by GitHub Actions (`.github/workflows/`), the same
-shape as the sibling sites, with a `pk-*` naming convention, in the owner's Personal Azure subscription.
+shape as the sibling sites but without their Functions, with a `pk-*` naming convention, in the owner's Personal Azure subscription.
 
 There is one environment, prd. (There is no staging: pull requests are checked by the tests, the type check and the build, then go live when merged.)
 
