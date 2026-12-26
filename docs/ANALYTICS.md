@@ -44,7 +44,7 @@ the privacy page work for everybody.
   can't tell, it asks.
 - **The answer** is kept in local storage (`pucksley_cookie_choice`), or in a cookie of that name where storage is full.
   Where site data is blocked nothing can be kept, so nothing loads without a yes. A yes holds for six months, a no until
-  it is changed.
+  it is changed. Safari clears local storage after seven days of use without a visit here: that visitor counts as new.
 - **Turning off on the open page:** a tag that has run can't be unloaded, so the page gets a Content-Security-Policy that
   refuses every other host, and `stop()` in `trackers.js` also closes `fetch` and `sendBeacon` to them (Safari's second
   try would otherwise go out through the next page). If the site ever calls another host itself, name it in `hosts` and
